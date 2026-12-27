@@ -47,7 +47,7 @@ public class MainActivity extends Activity {
         LinearLayout upper=new LinearLayout(this);
         upper.setOrientation(LinearLayout.VERTICAL);
         upper.setGravity(Gravity.BOTTOM|Gravity.RIGHT);
-        root.addView(upper,new LinearLayout.LayoutParams(-1,0,0.92f));
+        root.addView(upper,new LinearLayout.LayoutParams(-1,0,0.95f));
 
         LinearLayout utility=new LinearLayout(this);
         utility.setGravity(Gravity.RIGHT|Gravity.CENTER_VERTICAL);
@@ -76,15 +76,15 @@ public class MainActivity extends Activity {
         root.addView(current,new LinearLayout.LayoutParams(-1,0,0.58f));
         expression=new TextView(this);
         expression.setTextColor(muted);
-        expression.setTextSize(27);
+        expression.setTextSize(31);
         expression.setGravity(Gravity.RIGHT|Gravity.CENTER_VERTICAL);
         expression.setSingleLine(true);
-        expression.setEllipsize(TextUtils.TruncateAt.START);
+        expression.setEllipsize(TextUtils.TruncateAt.START);\n        expression.setText(input);
         current.addView(expression,new LinearLayout.LayoutParams(-1,dp(48)));
         display=new TextView(this);
         display.setText(input);
         display.setTextColor(fg);
-        display.setTextSize(54);
+        display.setTextSize(55);
         display.setGravity(Gravity.RIGHT|Gravity.CENTER_VERTICAL);
         display.setSingleLine(true);
         display.setEllipsize(TextUtils.TruncateAt.START);
@@ -98,7 +98,7 @@ public class MainActivity extends Activity {
 
         keypad=new LinearLayout(this);
         keypad.setOrientation(LinearLayout.VERTICAL);
-        root.addView(keypad,new LinearLayout.LayoutParams(-1,0,1.50f));
+        root.addView(keypad,new LinearLayout.LayoutParams(-1,0,1.70f));
         buildKeys();
     }
     TextView smallIcon(String s){
