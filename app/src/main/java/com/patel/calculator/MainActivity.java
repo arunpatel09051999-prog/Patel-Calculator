@@ -36,7 +36,7 @@ public class MainActivity extends Activity {
         String[][] rows=scientific?new String[][]{{"sin","cos","tan","√"},{"ln","log","π","e"},{"x²","^","(",")"},{"7","8","9","÷"},{"4","5","6","×"},{"1","2","3","−"},{"AC","0","DEL","+"},{"+/-",".","%","="}}:
         new String[][]{{"AC","DEL","%","÷"},{"7","8","9","×"},{"4","5","6","−"},{"1","2","3","+"},{"+/-","0",".","="}};
         for(String[] row:rows){LinearLayout line=new LinearLayout(this);line.setGravity(Gravity.CENTER);grid.addView(line,new LinearLayout.LayoutParams(-1,0,1));for(String s:row){
-            TextView b=txt(s,20,fg);b.setGravity(Gravity.CENTER);b.setTypeface(null,Typeface.MEDIUM);b.setBackgroundTintList(null);
+            TextView b=txt(s,20,fg);b.setGravity(Gravity.CENTER);b.setTypeface(null,Typeface.NORMAL);b.setBackgroundTintList(null);
             boolean op=isOp(s);int color=s.equals("=")?accent:(op?c(dark?"#393247":"#DCD4EC"):key);b.setBackground(round(color,dp(12)));
             if(s.equals("="))b.setTextColor(-1);
             b.setOnClickListener(v->press(s));LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,-1,1);p.setMargins(dp(3),dp(3),dp(3),dp(3));line.addView(b,p);
