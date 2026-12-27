@@ -79,7 +79,8 @@ public class MainActivity extends Activity {
         expression.setTextSize(31);
         expression.setGravity(Gravity.RIGHT|Gravity.CENTER_VERTICAL);
         expression.setSingleLine(true);
-        expression.setEllipsize(TextUtils.TruncateAt.START);\n        expression.setText(input);
+        expression.setEllipsize(TextUtils.TruncateAt.START);
+        expression.setText(input);
         current.addView(expression,new LinearLayout.LayoutParams(-1,dp(48)));
         display=new TextView(this);
         display.setText(input);
