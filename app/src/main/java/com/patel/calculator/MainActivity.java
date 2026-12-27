@@ -46,7 +46,7 @@ public class MainActivity extends Activity {
             else if(s.equals("Ans")){if(!history.isEmpty())input=history.get(history.size()-1).replaceAll("^.* = ","");}
             else if(s.equals("π")) input=append("pi");
             else if(s.equals("e")) input=append("e");
-            else if(Arrays.asList("sin","cos","tan","ln","log","√").contains(s)) input=append(s+"(");
+            else if(Arrays.asList("sin","cos","tan","ln","log","√").contains(s)) input=append((s.equals("√")?"sqrt":s)+"(");
             else if(s.equals("x²")) input=append("^2");
             else if(s.equals("!")) input=append("!");
             else if(s.equals("%")) input=append("%");
