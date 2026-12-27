@@ -47,7 +47,7 @@ public class MainActivity extends Activity {
         LinearLayout upper=new LinearLayout(this);
         upper.setOrientation(LinearLayout.VERTICAL);
         upper.setGravity(Gravity.BOTTOM|Gravity.RIGHT);
-        root.addView(upper,new LinearLayout.LayoutParams(-1,0,0.95f));
+        root.addView(upper,new LinearLayout.LayoutParams(-1,0,1.30f));
 
         LinearLayout utility=new LinearLayout(this);
         utility.setGravity(Gravity.RIGHT|Gravity.CENTER_VERTICAL);
@@ -55,9 +55,6 @@ public class MainActivity extends Activity {
         TextView theme=smallIcon(dark?"☀":"☾");
         utility.addView(theme,new LinearLayout.LayoutParams(dp(42),-1));
         theme.setOnClickListener(v->{dark=!dark;getPreferences(0).edit().putBoolean("dark",dark).apply();build();});
-        TextView hist=smallIcon("◷");
-        utility.addView(hist,new LinearLayout.LayoutParams(dp(42),-1));
-        hist.setOnClickListener(v->showHistory());
 
         historyScroll=new ScrollView(this);
         historyScroll.setFillViewport(false);
@@ -99,7 +96,7 @@ public class MainActivity extends Activity {
 
         keypad=new LinearLayout(this);
         keypad.setOrientation(LinearLayout.VERTICAL);
-        root.addView(keypad,new LinearLayout.LayoutParams(-1,0,1.70f));
+        root.addView(keypad,new LinearLayout.LayoutParams(-1,0,1.00f));
         buildKeys();
     }
     TextView smallIcon(String s){
@@ -185,15 +182,6 @@ public class MainActivity extends Activity {
     }
     void saveHistory(){JSONArray a=new JSONArray();for(String h:history)a.put(h);getPreferences(0).edit().putString("history",a.toString()).apply();}
     void loadHistory(){try{JSONArray a=new JSONArray(getPreferences(0).getString("history","[]"));for(int i=0;i<a.length();i++)history.add(a.getString(i));}catch(Exception ignored){}}
-    void showHistory(){
-        if(history.isEmpty()){new AlertDialog.Builder(this).setTitle("History").setMessage("No calculations yet").setPositiveButton("OK",null).show();return;}
-        String[] items=history.toArray(new String[0]);
-        new AlertDialog.Builder(this).setTitle("Calculation history").setItems(items,(d,w)->{
-            String h=items[w];int p=h.lastIndexOf(" = ");input=p>=0?h.substring(p+3):h;
-            expression.setText(" ");display.setText(input);fresh=true;
-        }).setNeutralButton("Clear history",(d,w)->{history.clear();saveHistory();renderHistory();})
-        .setNegativeButton("Close",null).show();
-    }
     class Parser{
         String s;int p=0;Parser(String x){s=x.replace("×","*").replace("÷","/").replace("−","-").replace(" ","");}
         boolean eat(char c){if(p<s.length()&&s.charAt(p)==c){p++;return true;}return false;}
